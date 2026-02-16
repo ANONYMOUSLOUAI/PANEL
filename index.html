@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JINOXX X LAZOXx • BLU ZONE</title>
+    <style>
+        /* إعدادات متطورة - تصميم عريض أحمر */
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0101;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 0, 0, 0.15) 0%, transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(255, 50, 0, 0.1) 0%, transparent 40%),
+                linear-gradient(45deg, #1a0303 0%, #230101 100%);
+            font-family: 'Rajdhani', sans-serif;
+            color: #fff0f0;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* حاوية عريضة جداً تغطي كامل الشاشة */
+        .container {
+            max-width: 1600px;
+            width: 98%;
+            margin: 20px auto;
+            background: rgba(30, 5, 5, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 3px solid #ff1a1a;
+            border-radius: 50px;
+            padding: 50px 60px;
+            box-shadow: 
+                0 0 0 2px rgba(255, 0, 0, 0.3),
+                0 0 0 5px rgba(100, 0, 0, 0.5),
+                0 0 50px #ff0000,
+                inset 0 0 30px rgba(255, 0, 0, 0.5);
+            transition: all 0.4s ease;
+        }
+
+        .container:hover {
+            box-shadow: 
+                0 0 0 3px #ff4444,
+                0 0 0 8px #660000,
+                0 0 100px #ff3300,
+                inset 0 0 50px #ff0000;
+            border-color: #ff5500;
+        }
+
+        /* هيدر ضخم */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            border-bottom: 4px solid #ff0000;
+            padding-bottom: 35px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 10px;
+            background: linear-gradient(90deg, transparent, #ff0000, #ff6600, #ff0000, transparent);
+            border-radius: 50%;
+            filter: blur(5px);
+        }
+
+        .header h1 {
+            font-size: 6rem;
+            font-weight: 700;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ffffff 0%, #ff6666 30%, #ff0000 70%, #990000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 
+                0 0 20px #ff0000,
+                0 0 40px #ff4444,
+                5px 5px 0 #330000;
+            animation: bloodFlicker 2.5s infinite alternate;
+            line-height: 1.2;
+        }
+
+        .header h1 span {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #ffaa00, #ff5500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            margin: 0 25px;
+            text-shadow: 0 0 30px #ff6600;
+        }
+
+        @keyframes bloodFlicker {
+            0% { text-shadow: 0 0 20px #ff0000, 0 0 40px #ff4444, 5px 5px 0 #330000; }
+            25% { text-shadow: 0 0 30px #ff5500, 0 0 70px #ff0000, -3px -3px 0 #660000; }
+            50% { text-shadow: 0 0 15px #ff2222, 0 0 60px #ff8888, 5px -5px 0 #330000; }
+            75% { text-shadow: 0 0 40px #ff0000, 0 0 90px #ff3333, -5px 5px 0 #220000; }
+            100% { text-shadow: 0 0 20px #ff0000, 0 0 40px #ff4444, 5px 5px 0 #330000; }
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #ffaaaa;
+            letter-spacing: 8px;
+            margin-top: 15px;
+            text-shadow: 0 0 15px red;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        /* لوحة الأزرار العريضة */
+        .button-panel {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-bottom: 70px;
+            flex-wrap: wrap;
+        }
+
+        .cyber-button {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            padding: 30px 90px;
+            border: none;
+            border-radius: 100px;
+            cursor: pointer;
+            background: #1f0606;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 0 30px currentColor;
+            border: 3px solid;
+            min-width: 400px;
+        }
+
+        .cyber-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 100, 100, 0.4), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.6s;
+        }
+
+        .cyber-button:hover::before {
+            left: 100%;
+        }
+
+        .cyber-button:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .cyber-button:active {
+            transform: scale(0.98);
+        }
+
+        /* زر AIMBOT - أحمر */
+        .btn-aimbot {
+            color: #ff3333;
+            border-color: #ff0000;
+            background: #2a0505;
+            box-shadow: 0 0 50px #ff0000;
+        }
+
+        .btn-aimbot:hover {
+            background: #ff0000;
+            color: #000;
+            box-shadow: 0 0 100px #ff6666, 0 0 200px red;
+        }
+
+        /* زر AIM LOCK - أحمر برتقالي */
+        .btn-aimlock {
+            color: #ff6666;
+            border-color: #ff4444;
+            background: #330000;
+            box-shadow: 0 0 50px #ff4444;
+        }
+
+        .btn-aimlock:hover {
+            background: #ff4444;
+            color: #000;
+            box-shadow: 0 0 100px #ff9999, 0 0 200px #ff4444;
+        }
+
+        /* صندوق عرض الكود - عريض جداً */
+        .code-container {
+            background: #100202;
+            border-radius: 60px;
+            padding: 45px 50px;
+            border: 4px solid #ff2222;
+            box-shadow: 
+                inset 0 0 50px rgba(255, 0, 0, 0.5),
+                0 20px 40px rgba(0,0,0,0.8),
+                0 0 0 4px #660000;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            font-family: 'Share Tech Mono', monospace;
+            color: #ff9999;
+            border-bottom: 2px solid #ff2222;
+            padding-bottom: 20px;
+        }
+
+        .code-header .title {
+            color: #ff6666;
+            font-weight: bold;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px red;
+        }
+
+        .code-header .badge {
+            background: #ff0000;
+            color: #000;
+            padding: 10px 30px;
+            border-radius: 60px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            box-shadow: 0 0 20px #ff6666;
+            border: 1px solid #ffaaaa;
+        }
+
+        /* منطقة عرض الكود */
+        .code-area {
+            background: #070101;
+            padding: 40px;
+            border-radius: 40px;
+            border-left: 10px solid #ff0000;
+            border-right: 3px solid #660000;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.5rem;
+            line-height: 2;
+            color: #ffb6b6;
+            word-break: break-all;
+            white-space: pre-wrap;
+            max-height: 600px;
+            overflow-y: auto;
+            direction: ltr;
+            text-align: left;
+            box-shadow: inset 0 0 30px #330000, 0 8px 0 #440000;
+            border: 1px solid #ff3333;
+        }
+
+        .code-area::-webkit-scrollbar {
+            width: 15px;
+        }
+        .code-area::-webkit-scrollbar-track {
+            background: #2a0000;
+            border-radius: 20px;
+        }
+        .code-area::-webkit-scrollbar-thumb {
+            background: #ff0000;
+            border-radius: 20px;
+            border: 3px solid #4d0000;
+        }
+        .code-area::-webkit-scrollbar-thumb:hover {
+            background: #ff6666;
+        }
+
+        /* خط أحمر ثابت */
+        .red-line {
+            height: 5px;
+            background: linear-gradient(90deg, transparent, #ff0000, #ff6666, #ff0000, transparent);
+            width: 100%;
+            margin: 30px 0;
+            filter: blur(2px);
+        }
+
+        /* الفوتر */
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            color: #ff8888;
+            font-size: 1.3rem;
+            letter-spacing: 5px;
+            font-family: 'Share Tech Mono', monospace;
+            border-top: 2px dashed #aa2222;
+            padding-top: 25px;
+        }
+
+        .footer-note .red-text {
+            color: #ff3333;
+            font-weight: bold;
+            text-shadow: 0 0 10px red;
+        }
+
+        /* وميض أحمر */
+        @keyframes redPulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        .pulse-red {
+            animation: redPulse 2s infinite;
+        }
+
+        /* تأثيرات إضافية */
+        .glitch {
+            position: relative;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>
+            JINOXX <span>X</span> LAZOXx
+        </h1>
+        <div class="subtitle">// BLOOD EDITION //</div>
+    </div>
+
+    <div class="button-panel">
+        <button class="cyber-button btn-aimbot" id="btnAimbot">⚡ AIMBOT</button>
+        <button class="cyber-button btn-aimlock" id="btnAimlock">🔒 AIM LOCK</button>
+    </div>
+
+    <div class="red-line"></div>
+
+    <div class="code-container">
+        <div class="code-header">
+            <span class="title" id="codeTitle">HEX CODES // RED ZONE</span>
+            <span class="badge" id="codeBadge">ACTIVE</span>
+        </div>
+        <div class="code-area" id="codeDisplay">
+            # PRESS A BUTTON TO DISPLAY THE CODE
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <span class="red-text">◈ JINOXX X LAZOXx ◈</span> // <span class="pulse-red">SYSTEM: ONLINE</span> // <span class="re-text">DISCORD : jinoxx_xit // DISCORD : wechwecha</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // العناصر
+        const btnAimbot = document.getElementById('btnAimbot');
+        const btnAimlock = document.getElementById('btnAimlock');
+        const codeDisplay = document.getElementById('codeDisplay');
+        const codeTitle = document.getElementById('codeTitle');
+        const codeBadge = document.getElementById('codeBadge');
+
+        // الأكواد - تماماً كما طلبت
+        const aimbotCode = `# AIMBOT 2X C0 3F 33 33 93 3F 8F C2 F5 3C CD CC CC 3D ?? 00 00 00 EC 51 B8 3D CD CC 4C 3F 00 00 00 00 00 00 A0 42 00 00 C0 3F 33 33 13 40 00 00 F0 3F 00 00 80 3F 01
+
+
+R =C0 3F 33 33 93 3F 8F C2 F5 3C CD CC CC 3D ?? 00 00 00 EC 51 B8 3D CD CC 4C 3F 00 00 00 00 00 00 A0 42 00 00 C0 3F 33 33 13 40 00 00 F0 3F 00 00 80 5C 01`;
+
+        const aimlockCode = `C0 3F 0A D7 A3 3B 0A D7 A3 3B 8F C2 75 3D AE 47 E1 3D 9A 99 19 3E CD CC 4C 3E A4 70 FD 3E AE 47 01 3F A4 70 FD 3E AE 47 01 3F AE 47 E1
+ 
+90 65 0A D7 A3 3B 0A D7 A3 3B 8F C2 75 3D AE 47 E1 3D 9A 99 19 3E CD CC 4C 3E A4 60 FD 3E AE 47 01 3F A4 70 FD 3E AE 47 01 3F AE 47 E1`;
+
+        // دالة العرض
+        function displayCode(type) {
+            if (type === 'aimbot') {
+                codeDisplay.textContent = aimbotCode;
+                codeTitle.textContent = 'AIMBOT 2X // HEX CODE';
+                codeBadge.textContent = 'AIMBOT';
+                codeBadge.style.background = '#ff0000';
+                codeBadge.style.color = '#000';
+                codeDisplay.style.borderLeftColor = '#ff0000';
+            } else {
+                codeDisplay.textContent = aimlockCode;
+                codeTitle.textContent = 'AIM LOCK // HEX CODE';
+                codeBadge.textContent = 'AIM LOCK';
+                codeBadge.style.background = '#ff4444';
+                codeBadge.style.color = '#000';
+                codeDisplay.style.borderLeftColor = '#ff4444';
+            }
+        }
+
+        // أحداث النقر
+        btnAimbot.addEventListener('click', function() {
+            displayCode('aimbot');
+        });
+
+        btnAimlock.addEventListener('click', function() {
+            displayCode('aimlock');
+        });
+
+        // تحميل الصفحة: عرض AIMBOT
+        window.addEventListener('load', function() {
+            displayCode('aimbot');
+        });
+
+        // تأثير إضافي: تغيير لون الخلفية قليلاً عند النقر (اختياري)
+        btnAimbot.addEventListener('mousedown', () => document.body.style.backgroundColor = '#1f0101');
+        btnAimbot.addEventListener('mouseup', () => document.body.style.backgroundColor = '');
+        btnAimlock.addEventListener('mousedown', () => document.body.style.backgroundColor = '#220000');
+        btnAimlock.addEventListener('mouseup', () => document.body.style.backgroundColor = '');
+    })();
+</script>
+
+<!-- ضمان عدم وجود أخطاء -->
+</body>
+</html>
